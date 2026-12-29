@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #24292e;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 10px 0;
+    }
+    header p {
+      margin: 0;
+      color: #d1d5da;
+    }
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    h2 {
+      margin-top: 0;
+      color: #0366d6;
+    }
+    .calc-box {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    input[type="number"] {
+      padding: 8px 10px;
+      width: 100px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    button {
+      padding: 8px 14px;
+      background-color: #2ea44f;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    button:hover {
+      background-color: #22863a;
+    }
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Management System</h1>
+    <p>Python & Git/GitHub Project | vidya-git-lab</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>About This Project</h2>
+      <p>
+        A collaborative Python project built to practice Git and GitHub workflows,
+        including commits, branching, Pull Requests, and documentation.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Try the Modules</h2>
+      <div class="calc-box">
+        <input type="number" id="numA" value="20" />
+        <input type="number" id="numB" value="10" />
+        <button onclick="calculate('add')">Add (+)</button>
+        <button onclick="calculate('sub')">Subtract (-)</button>
+        <button onclick="calculate('mul')">Multiply (*)</button>
+      </div>
+      <div id="result">Result: —</div>
+    </div>
+
+    <div class="card">
+      <h2>Project Files</h2>
+      <ul>
+        <li><strong>addition.py</strong> – Addition module</li>
+        <li><strong>subtraction.py</strong> – Subtraction module</li>
+        <li><strong>multiplication.py</strong> – Multiplication module</li>
+        <li><strong>README.md</strong> – Project documentation</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    Hosted with GitHub Pages &bull; vidya-git-lab/student-management-git
+  </footer>
+
+  <script>
+    function calculate(op) {
+      const a = Number(document.getElementById('numA').value);
+      const b = Number(document.getElementById('numB').value);
+      let res = 0;
+      if (op === 'add') res = a + b;
+      if (op === 'sub') res = a - b;
+      if (op === 'mul') res = a * b;
+      document.getElementById('result').textContent = 'Result: ' + res;
+    }
+  </script>
+</body>
+</html>
